@@ -1,6 +1,6 @@
-const C="nvm-v1";
+const C="nvm-v2";
 self.addEventListener("install",()=>self.skipWaiting());
-self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 // Network first so updates arrive; cached copy when offline.
 self.addEventListener("fetch",e=>{
  if(e.request.method!=="GET")return;
